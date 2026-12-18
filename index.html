@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OSTEODEX · MCAT Osteology Terminal</title>
+  <meta name="description" content="Study all 206 adult human bones and 80+ high-yield MCAT terms with flashcards and timed quizzes.">
+  <meta name="theme-color" content="#060A12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23060A12'/%3E%3Cpath fill='%2338BDF8' d='M2 3h3v2h1v1h4V5h1V3h3v3h-1v1h-1v2h1v1h1v3h-3v-2h-1v-1H6v1H5v2H2v-3h1V9h1V7H3V6H2z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data/bones.js"></script>
+  <script defer src="./data/mcat-terms.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ═════════ SCANLINE TELEMETRY HEADER ═════════ -->
+  <header class="hud-bar">
+    <div class="hud-bar__row">
+      <a class="logo" href="#" data-mode-link="atlas" aria-label="OSTEODEX home">
+        <svg class="logo__mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <path fill="currentColor" d="M2 3h3v2h1v1h4V5h1V3h3v3h-1v1h-1v2h1v1h1v3h-3v-2h-1v-1H6v1H5v2H2v-3h1V9h1V7H3V6H2z"/>
+        </svg>
+        <span class="logo__word">OSTEODEX</span>
+      </a>
+
+      <nav class="modes" aria-label="Mode">
+        <button class="mode-btn" data-mode="atlas" aria-pressed="true">[ATLAS]</button>
+        <button class="mode-btn" data-mode="lexicon" aria-pressed="false">[MCAT LEXICON]</button>
+        <button class="mode-btn" data-mode="drill" aria-pressed="false">[DRILL TERMINAL]</button>
+      </nav>
+
+      <div class="search" role="search">
+        <label class="sr-only" for="globalSearch">Search bones and terms</label>
+        <span class="search__prompt" aria-hidden="true">&gt;_</span>
+        <input id="globalSearch" type="search" placeholder="search bones, terms, roots…  ( / )" autocomplete="off" spellcheck="false"
+               aria-controls="searchResults" aria-expanded="false">
+        <ul id="searchResults" class="search__results" role="listbox" hidden></ul>
+      </div>
+    </div>
+    <div class="hud-bar__status mono" aria-live="polite">
+      <span><i class="dot dot--ok"></i>MCAT SCOPE: <b>LOCKED</b></span>
+      <span>BONES INDEXED: <b id="statBones" class="num">—</b></span>
+      <span>TERMS: <b id="statTerms" class="num">—</b></span>
+      <span>MASTERED: <b id="statMastered" class="num">0</b></span>
+      <span class="hide-sm">MISSED QUEUE: <b id="statMissed" class="num">0</b></span>
+    </div>
+  </header>
+
+  <!-- ═════════ HERO ═════════ -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero__sky" aria-hidden="true">
+      <svg class="cloud cloud--a" viewBox="0 0 40 12" shape-rendering="crispEdges"><path d="M8 4h6V2h8v2h4v2h6v2h4v4H2V8h2V6h4z"/></svg>
+      <svg class="cloud cloud--b" viewBox="0 0 40 12" shape-rendering="crispEdges"><path d="M10 6h4V4h10v2h6v2h6v4H4V8h6z"/></svg>
+      <svg class="cloud cloud--c" viewBox="0 0 40 12" shape-rendering="crispEdges"><path d="M6 6h8V2h10v4h8v2h4v4H2V8h4z"/></svg>
+    </div>
+    <div class="hero__inner">
+      <h1 id="heroTitle" class="hero__title">OSTEODEX</h1>
+      <p class="hero__kicker mono">T H E &nbsp; M C A T &nbsp; B O N E &nbsp; T E R M I N A L</p>
+      <p class="hero__sub mono"><span class="num" id="heroBones">206</span> bones · <span class="num" id="heroTerms">84</span> terms · 25 seconds per question</p>
+    </div>
+    <div class="hero__water" aria-hidden="true">
+      <svg class="hero__wave" viewBox="0 0 160 8" preserveAspectRatio="none" shape-rendering="crispEdges">
+        <path d="M0 4h8V2h8v2h8v2h8V4h8V2h8v2h8v2h8V4h8V2h8v2h8v2h8V4h8V2h8v2h8v2h8V4h8V2h8v2h8v4H0z"/>
+      </svg>
+      <svg class="sinker" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <path d="M2 3h3v2h1v1h4V5h1V3h3v3h-1v1h-1v2h1v1h1v3h-3v-2h-1v-1H6v1H5v2H2v-3h1V9h1V7H3V6H2z"/>
+      </svg>
+    </div>
+    <div class="hero__cta">
+      <span class="tag tag--cyan mono">BETA · PRE-MED BUILD</span>
+      <button class="cta" id="ctaDrill">▼&nbsp;&nbsp;BEGIN DRILL&nbsp;&nbsp;▼</button>
+      <div class="hero__meta mono">
+        <span>SESSION <b class="num" id="metaSession">#1</b> · BEST STREAK <b class="num" id="metaBest">0</b></span>
+        <span class="hero__meta-links">
+          <button class="chip" data-mode-link="atlas">ATLAS ⌖</button>
+          <button class="chip" data-mode-link="lexicon">LEXICON ∑</button>
+          <button class="chip" data-mode-link="drill" data-deck="missed">MISSED ↺</button>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" class="main">
+
+    <!-- ═════════ ATLAS ═════════ -->
+    <section class="view" id="view-atlas" data-view="atlas" aria-labelledby="atlasTitle">
+      <div class="view__head">
+        <h2 id="atlasTitle" class="view__title"><span class="mono coord">01 //</span> 206-Bone Osteology Atlas</h2>
+        <p class="view__lede">Click a region on the skeleton or use the filters. Counts are live: they add up the bones you are looking at.</p>
+      </div>
+
+      <div class="atlas">
+        <aside class="panel skeleton-panel">
+          <div class="panel__label mono"><span>FIG. 1 — REGION SELECTOR</span><span id="skelRegion">ALL</span></div>
+          <svg id="skeleton" class="skeleton" viewBox="0 0 200 470" role="group" aria-label="Skeleton region selector"></svg>
+          <p class="panel__foot mono">ANTERIOR VIEW · ANATOMICAL POSITION</p>
+        </aside>
+
+        <div class="atlas__main">
+          <div class="panel telemetry">
+            <div class="telemetry__big">
+              <span class="mono telemetry__label">FILTERED BONES</span>
+              <span class="telemetry__value num" id="boneTotal">206</span>
+              <span class="mono telemetry__of">/ 206</span>
+            </div>
+            <div class="telemetry__grid mono">
+              <span>ENTRIES <b class="num" id="boneEntries">0</b></span>
+              <span>AXIAL <b class="num" id="boneAxial">0</b></span>
+              <span>APPENDICULAR <b class="num" id="boneApp">0</b></span>
+              <span>MASTERED <b class="num" id="boneMastered">0</b></span>
+            </div>
+            <div class="meter" aria-hidden="true"><span id="boneMeter"></span></div>
+          </div>
+
+          <div class="filters" id="divisionPills" role="group" aria-label="Skeleton division"></div>
+          <div class="filters filters--sub" id="regionPills" role="group" aria-label="Body region"></div>
+          <div class="filters filters--sub" id="typePills" role="group" aria-label="Bone type"></div>
+
+          <div class="local-search">
+            <label class="sr-only" for="boneSearch">Filter bones</label>
+            <input id="boneSearch" type="search" placeholder="filter bones by name, common name or note…" autocomplete="off">
+          </div>
+
+          <div class="cards" id="boneList" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ LEXICON ═════════ -->
+    <section class="view" id="view-lexicon" data-view="lexicon" aria-labelledby="lexTitle" hidden>
+      <div class="view__head">
+        <h2 id="lexTitle" class="view__title"><span class="mono coord">02 //</span> MCAT Terminology Lexicon</h2>
+        <p class="view__lede">Every term is inside AAMC MCAT scope. Break each word into roots — it is how you decode unfamiliar words in passages.</p>
+      </div>
+      <div class="filters" id="catPills" role="group" aria-label="MCAT category"></div>
+      <div class="local-search">
+        <label class="sr-only" for="termSearch">Filter terms</label>
+        <input id="termSearch" type="search" placeholder="filter by term, definition or root (try “lysis”)…" autocomplete="off">
+        <span class="mono local-search__count" id="termCount"></span>
+      </div>
+      <div class="cards cards--terms" id="termList" aria-live="polite"></div>
+    </section>
+
+    <!-- ═════════ DRILL TERMINAL ═════════ -->
+    <section class="view" id="view-drill" data-view="drill" aria-labelledby="drillTitle" hidden>
+      <div class="view__head">
+        <h2 id="drillTitle" class="view__title"><span class="mono coord">03 //</span> Active Recall Drill Terminal</h2>
+        <p class="view__lede">Testing yourself beats rereading. Answer an item right twice in a row to master it. Misses go to your review queue.</p>
+      </div>
+
+      <div class="drill">
+        <div class="panel drill__setup" id="drillSetup">
+          <div class="panel__label mono"><span>CONFIG</span><span>SYS.READY</span></div>
+          <fieldset class="field">
+            <legend class="mono">DECK</legend>
+            <div class="filters" id="deckPills" role="group" aria-label="Deck"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="mono">MODE</legend>
+            <div class="filters" role="group" aria-label="Drill mode">
+              <button class="pill" data-dmode="flash" aria-pressed="true">FLASHCARD FLIP</button>
+              <button class="pill" data-dmode="quiz" aria-pressed="false">TIMED QUIZ · 25s</button>
+            </div>
+          </fieldset>
+          <fieldset class="field" id="lenField">
+            <legend class="mono">QUESTIONS</legend>
+            <div class="filters" role="group" aria-label="Quiz length">
+              <button class="pill" data-qlen="10" aria-pressed="true">10</button>
+              <button class="pill" data-qlen="20" aria-pressed="false">20</button>
+              <button class="pill" data-qlen="40" aria-pressed="false">40</button>
+            </div>
+          </fieldset>
+          <p class="mono drill__deckinfo" id="deckInfo"></p>
+          <button class="cta cta--sm" id="drillStart">▶ START SESSION</button>
+          <button class="btn-ghost mono" id="resetProgress" type="button">reset saved progress</button>
+        </div>
+
+        <div class="drill__stage">
+          <div class="panel drill__stats mono">
+            <span>ACCURACY <b class="num" id="dAcc">—</b></span>
+            <span>STREAK <b class="num" id="dStreak">0</b></span>
+            <span>PROGRESS <b class="num" id="dProg">0/0</b></span>
+            <span>DECK MASTERED <b class="num" id="dMastered">0/0</b></span>
+            <span class="drill__timer" id="dTimerWrap" hidden>T− <b class="num" id="dTimer">25</b>s</span>
+          </div>
+          <div class="timerbar" id="timerBar" hidden><span></span></div>
+
+          <div class="panel drill__screen" id="drillScreen" aria-live="polite">
+            <div class="idle">
+              <svg viewBox="0 0 16 16" shape-rendering="crispEdges" class="idle__icon" aria-hidden="true"><path fill="currentColor" d="M2 3h3v2h1v1h4V5h1V3h3v3h-1v1h-1v2h1v1h1v3h-3v-2h-1v-1H6v1H5v2H2v-3h1V9h1V7H3V6H2z"/></svg>
+              <p class="mono">PICK A DECK AND PRESS START</p>
+              <p class="idle__keys mono"><kbd>Space</kbd> flip · <kbd>1</kbd>–<kbd>4</kbd> answer · <kbd>Enter</kbd> next · <kbd>/</kbd> search</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot mono">
+    <span>OSTEODEX · study aid for MCAT Category 3B and pre-med anatomy · not medical advice</span>
+    <span>DATA: <span id="footCheck">checking…</span></span>
+  </footer>
+
+  <noscript><p class="noscript">OSTEODEX needs JavaScript turned on.</p></noscript>
+</body>
+</html>
