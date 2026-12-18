@@ -2,6 +2,8 @@
 
 An MCAT study terminal: all **206 adult bones**, **84 high-yield MCAT terms** with root breakdowns, and an active-recall drill (flashcards and a 25-second timed quiz) that saves your progress in the browser.
 
+**Live site:** https://rafayfaisel1.github.io/osteodex/
+
 No build step and no npm. Just open `index.html` in Chrome.
 
 ## Files
@@ -37,11 +39,11 @@ git init
 git add .
 git commit -m "First version of OSTEODEX"
 git branch -M main
-git remote add origin https://github.com/YOUR-USERNAME/osteodex.git
+git remote add origin https://github.com/rafayfaisel1/osteodex.git
 git push -u origin main
 ```
 
-Then on github.com: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**. After a minute the site is live at `https://YOUR-USERNAME.github.io/osteodex/`.
+Then on github.com: **Settings → Pages → Build and deployment → Source: Deploy from a branch → Branch: `main` / `(root)` → Save**. After a minute the site is live at `https://rafayfaisel1.github.io/osteodex/`.
 
 ## Check it in Chrome DevTools (`Cmd+Option+I`)
 
